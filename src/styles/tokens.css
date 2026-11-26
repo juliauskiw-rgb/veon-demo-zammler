@@ -1,0 +1,75 @@
+/* Hallmark · shape: document ledger with a route rail · genre: modern-minimal · theme: custom · job: hire · idea: "the homepage reads like a consignment note: numbered fields, ruled lines, exact figures with units, and one route line on which purchasing, transport, customs, warehouse and delivery sit as nodes of one chain held by Zammler" · vibe: "precise, ruled, accountable, calm, documentary"
+ * paper: #F3F5F2 · accent: #F2A93B · display: Geologica · body: Golos Text · hero: seven-column offer with the sales phone beside the primary action, five-column route column of hexagon nodes beside a real client photo in a ruled cell, a three-field fact row under both · nav: sticky ruled bar, logo left, five numbered anchors, phone, labelled client cabinet, language, primary action; burger and bottom call bar on phones · footer: dark petrol continuation of the contact zone, services, company and every country contact, a line of the four countries · surface: absolute · imagery: client photos · signature: the hexagon route line that becomes the service switcher and ends in the dark contact node
+ * axes: paper/display/accent · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, a ruled ledger alone could belong to any B2B firm; the route rail of hexagons from the client logo carries the services and the contact so it belongs to Zammler only */
+/* Hallmark · waive 7b · surface: absolute in the stamp, white cells sit on the tinted #F3F5F2 paper and white type sits only on petrol · the approved Zammler concept fixes the document cell and on-primary type as pure white #FFFFFF */
+/* Hallmark · dismissed 28a · the hero picture is eager with fetchpriority high; the footer logo and the infrastructure photo sit far below the fold */
+/* Hallmark · dismissed F4 · the menu button is an outlined white control, only .btn--primary is a filled recipe */
+/* Concept deviations forced by the Floor: field labels set in sentence case without tracking (gate 67), section numbers live in the route rail as marginalia instead of eyebrows (gate 54), middle-dot strings replaced by hairline-separated lists (gate 63). */
+:root {
+  /* Colour roles (design/concept.md 5.2) */
+  --color-bg: #F3F5F2;
+  --color-surface: #FFFFFF;
+  --color-text: #0E2A30;
+  --color-muted: #4F6469;
+  --color-primary: #00778B;
+  --color-primary-deep: #00434F;
+  --color-on-primary: #FFFFFF;
+  --color-accent: #F2A93B;
+  --color-accent-ink: #0E2A30;
+  --color-rule: #C8D3D2;
+  --color-control: #6B7F84;
+  --color-on-deep-muted: #B9CDCF;
+  --color-deep-rule: #2A6470;
+  --color-disabled-bg: #C8D3D2;
+
+  /* Type (5.3) */
+  --font-display: "Geologica", "Geologica Fallback", system-ui, sans-serif;
+  --font-body: "Golos Text", "Golos Fallback", system-ui, sans-serif;
+  --text-label: 0.8125rem;   /* 13 */
+  --text-body: 1rem;         /* 16 */
+  --text-lead: 1.25rem;      /* 20 */
+  --text-title: 1.5625rem;   /* 25 */
+  --text-section: clamp(1.875rem, 1.2rem + 2.2vw, 2.75rem);   /* 30 to 44 */
+  --text-figure: clamp(2.5rem, 1.6rem + 3vw, 3.8125rem);      /* 40 to 61 */
+  --text-hero: clamp(2.5rem, 1.1rem + 4.4vw, 4.75rem);        /* 40 to 76 */
+
+  /* Spacing scale, multiples of 8 (5.4) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 40px;
+  --space-7: 64px;
+  --space-8: 96px;
+  --space-9: 128px;
+  --space-10: 160px;
+  --gutter: 24px;
+  --page-pad: 20px;
+  --container: 1280px;
+  --space: var(--page-pad);
+
+  --radius: 2px;
+  --line: 1px;
+  --route: 2px;
+  --header-h: 64px;
+  --control-h: 52px;
+
+  /* Motion (5.9) */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 500ms;
+  --dur-fast: 180ms;
+  --dur-tab: 300ms;
+  --dur-panel: 220ms;
+  --dur-route: 700ms;
+
+  --z-header: 50;
+  --z-bar: 40;
+}
+@media (min-width: 768px) {
+  :root { --page-pad: 40px; --control-h: 48px; }
+}
+@media (min-width: 1200px) {
+  :root { --page-pad: 80px; --header-h: 80px; }
+}

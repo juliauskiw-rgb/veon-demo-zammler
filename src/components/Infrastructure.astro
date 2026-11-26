@@ -1,0 +1,65 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { NOTE } from "../data/contacts";
+
+// Network of locations by country and city (company.geography, W-F002, W-F009, products_services[0], [4], [8], [9]).
+// No floor areas and no "available now" claims: availability is confirmed by the sales team (fact MA-F005).
+const rows = [
+  { place: "Україна: Київ і Київська обл.", kind: "Офіс, склади класу A", spec: "Висота від 13 м, крок колон від 12 м" },
+  { place: "Україна: Одеса", kind: "Склад класу B+", spec: "Залізнична гілка" },
+  { place: "Україна: Львів, Дніпро, Хмельницький", kind: "Склади класу B", spec: "Регіональні локації мережі" },
+  { place: "Україна: аеропорт Бориспіль", kind: "Авіапідрозділ", spec: "Спецвантажі, door-to-door" },
+  { place: "Польща: Прушков", kind: "Офіс і автопарк", spec: "72 авто класу EURO-6, FTL і LTL" },
+  { place: "Казахстан: Алмати та ще 5 міст", kind: "Хаби і пункти видачі", spec: "Шимкент, Астана, Караганда, Актобе, Усть-Каменогорськ" },
+  { place: "Китай: Нінбо", kind: "Представництво", spec: "Закупівля, доставка, експорт з України" },
+];
+---
+<section id="infrastructure" class="section infra" data-rec="UX-R004" aria-labelledby="infra-title" data-rail="02">
+  <div class="container">
+    <div class="infra__top">
+      <div class="infra__head">
+        <h2 id="infra-title" class="section-title">Мережа локацій за містами</h2>
+        <dl class="figures">
+          <div class="figures__item" data-reveal>
+            <dt>Класи складів у мережі групи</dt>
+            <dd><span class="figures__num">A / B+ / B</span></dd>
+          </div>
+          <div class="figures__item" data-reveal style="--reveal-delay:60ms">
+            <dt>Власний автопарк, дані 2023 року</dt>
+            <dd><span class="figures__num">170</span> <span class="figures__unit">вантажівок</span></dd>
+          </div>
+          <div class="figures__item" data-reveal style="--reveal-delay:120ms">
+            <dt>Облік у WMS з інтеграцією в систему клієнта</dt>
+            <dd><span class="figures__unit">з</span> <span class="figures__num">2010</span></dd>
+          </div>
+        </dl>
+      </div>
+      <figure class="infra__photo">
+        <img src="/img/warehouse-racks-600.webp"
+          srcset="/img/warehouse-racks-600.webp 600w, /img/warehouse-racks-960.webp 960w"
+          sizes="(min-width: 1200px) 480px, (min-width: 768px) 40vw, 100vw"
+          width="960" height="720" loading="lazy" decoding="async"
+          alt="Стелажі з палетами на складі Zammler" />
+        <figcaption>Стелажне зберігання, кадр з відео компанії</figcaption>
+      </figure>
+    </div>
+
+    <table class="spec">
+      <caption class="visually-hidden">Локації Zammler за країнами і містами</caption>
+      <thead>
+        <tr><th scope="col">Де</th><th scope="col">Що</th><th scope="col">Деталі</th></tr>
+      </thead>
+      <tbody>
+        {rows.map((r, i) => (
+          <tr data-reveal style={`--reveal-delay:${i * 60}ms`}>
+            <th scope="row" data-label="Де">{r.place}</th>
+            <td data-label="Що">{r.kind}</td>
+            <td data-label="Деталі">{r.spec}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="infra__note">Доступність складів і умови зберігання під ваш вантаж підтверджує відділ продажів.</p>
+    <p class="infra__more"><FutureLink note={NOTE}>Усі локації і параметри</FutureLink></p>
+  </div>
+</section>

@@ -1,0 +1,76 @@
+---
+import Hex from "./Hex.astro";
+import Arrow from "./Arrow.astro";
+import FutureLink from "./FutureLink.astro";
+import { SERVICES, INDUSTRIES, CHAIN } from "../data/services";
+import { SALES_PHONE, salesMail, NOTE } from "../data/contacts";
+---
+<section id="services" class="section services" data-rec="UX-R003" aria-labelledby="services-title" data-rail="01">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="services-title" class="section-title">Послуги під вашу задачу</h2>
+      <p class="section-lead">Оберіть ланку, з якої починається ваш вантаж. Решту ланцюга ми закриємо самі.</p>
+    </div>
+
+    <div class="switch" data-tabs>
+      <div class="switch__rail">
+        <div class="switch__track" data-rec="SP-R003" role="tablist" aria-label="Задачі">
+          {SERVICES.map((s, i) => (
+            <button class="switch__tab" type="button" role="tab" id={`tab-${s.id}`}
+              aria-controls={s.id} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>
+              <Hex class="switch__hex" />
+              <span class="switch__label">{s.tab}</span>
+            </button>
+          ))}
+          <span class="switch__marker" aria-hidden="true" data-marker><Hex size={28} /></span>
+        </div>
+      </div>
+
+      <div class="switch__panels">
+        {SERVICES.map((s, i) => (
+          <div class="panel" role="tabpanel" id={s.id} aria-labelledby={`tab-${s.id}`} tabindex="0" data-panel data-initial={i === 0 ? "" : undefined}>
+            <div class="panel__main">
+              <h3 class="panel__title">{s.title}</h3>
+              <p class="panel__intro">{s.intro}</p>
+              <ul class="panel__items">
+                {s.items.map((it) => <li>{it}</li>)}
+              </ul>
+              {s.note && <p class="panel__note">{s.note}</p>}
+            </div>
+            <div class="panel__side">
+              <p class="panel__side-title" id={`${s.id}-chain`}>Ланки, які закриває Zammler</p>
+              <ol class="chain" aria-labelledby={`${s.id}-chain`}>
+                {CHAIN.map((c) => {
+                  const on = s.links.includes(c);
+                  return (
+                    <li class:list={["chain__item", { "is-on": on }]}>
+                      <Hex class="chain__hex" size={18} />
+                      <span>{c}</span>
+                      <span class="visually-hidden">{on ? "(закриваємо)" : "(не входить у цю задачу)"}</span>
+                    </li>
+                  );
+                })}
+              </ol>
+              <div class="panel__actions">
+                <div class="panel__btns">
+                  <a class="btn btn--primary" href={SALES_PHONE.href}>Подзвонити<Arrow /></a>
+                  <a class="btn btn--ghost" href={salesMail(s.subject)}>Написати запит</a>
+                </div>
+                <FutureLink note={NOTE} class="panel__more">Сторінка послуги</FutureLink>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <dl class="industries">
+      <dt>Галузі, з якими працюємо</dt>
+      <dd>
+        <ul class="industries__list">
+          {INDUSTRIES.map((x) => <li>{x}</li>)}
+        </ul>
+      </dd>
+    </dl>
+  </div>
+</section>

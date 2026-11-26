@@ -1,0 +1,75 @@
+---
+import Hex from "./Hex.astro";
+import Arrow from "./Arrow.astro";
+import { SALES_PHONE } from "../data/contacts";
+
+const route = [
+  { label: "Закупівля", target: "svc-china", hint: "Китай" },
+  { label: "Перевезення", target: "svc-transport", hint: "Авто, авіа, море" },
+  { label: "Митниця", target: "svc-customs", hint: "AEO-B і AEO-C" },
+  { label: "Склад", target: "svc-warehouse", hint: "Клас A, B+, B" },
+  { label: "Доставка", target: "svc-fulfilment", hint: "Фулфілмент" },
+];
+---
+<section id="hero" class="hero" data-rec="UX-R001" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <h1 id="hero-title" class="hero__title" data-rec="SEO-R001">Склад, перевезення і <span class="nowrap">митниця —</span> <span class="nowrap">в одних руках</span></h1>
+      <p class="hero__lead">3PL-оператор повного циклу: зберігаємо, перевозимо і розмитнюємо вантажі в Україні, Польщі, Казахстані та Китаї. Один підрядник на весь ланцюг.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary btn--lg" href="#contact">Обговорити задачу<Arrow /></a>
+        <a class="hero__phone" href={SALES_PHONE.href} data-rec="UX-R002">
+          <span class="hero__phone-label">Відділ продажів</span>
+          <span class="hero__phone-num">{SALES_PHONE.label}</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__visual">
+      <nav class="route" aria-label="Ланки ланцюга поставки" data-route>
+        <ol class="route__list">
+          {route.map((r, i) => (
+            <li class="route__item" style={`--i:${i}`}>
+              <a class="route__link" href={`#${r.target}`} data-tab-target={r.target}>
+                <Hex class="route__hex" />
+                <span class="route__text">
+                  <span class="route__label">{r.label}</span>
+                  <span class="route__hint">{r.hint}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+      <figure class="hero__photo" data-rec="SEO-R004">
+        <picture data-rec="SP-R001">
+          <source media="(min-width: 1024px)" type="image/webp"
+            srcset="/img/hero-truck-400.webp 400w, /img/hero-truck-540.webp 540w"
+            sizes="(min-width: 1200px) 340px, 30vw" width="540" height="720" />
+          <img data-rec="SP-R005" src="/img/hero-truck-wide-780.webp"
+            srcset="/img/hero-truck-wide-780.webp 780w, /img/hero-truck-wide-1280.webp 1280w"
+            sizes="(min-width: 768px) 60vw, 100vw" width="1280" height="560"
+            alt="Вантажівка Zammler біля доків складського комплексу" fetchpriority="high" decoding="async" />
+        </picture>
+        <figcaption>Автопарк Zammler, кадр з відео компанії</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="container">
+    <dl class="facts">
+      <div class="facts__cell">
+        <dt>Працюємо з</dt>
+        <dd><span class="facts__value">2006</span> року</dd>
+      </div>
+      <div class="facts__cell">
+        <dt>Перевезення</dt>
+        <dd><span class="facts__value">Авто, авіа, море</span></dd>
+      </div>
+      <div class="facts__cell">
+        <dt>Митний статус</dt>
+        <dd><span class="facts__value">AEO-B, AEO-C</span></dd>
+      </div>
+    </dl>
+  </div>
+</section>

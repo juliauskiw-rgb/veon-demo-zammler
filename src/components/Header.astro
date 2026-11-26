@@ -1,0 +1,52 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Arrow from "./Arrow.astro";
+import { NAV, NOTE, SALES_PHONE, SALES_EMAIL } from "../data/contacts";
+---
+<header class="site-header" data-header data-rec="UX-R011">
+  <div class="container site-header__bar">
+    <a class="site-header__logo" href="#top" aria-label="Zammler, на початок сторінки">
+      <img src="/img/zammler-logo.png" width="440" height="80" alt="Zammler 3PL operator" />
+    </a>
+
+    <nav class="site-nav" aria-label="Розділи головної">
+      <ol class="site-nav__list">
+        {NAV.map((item) => (
+          <li><a class="site-nav__link" href={item.href}><span class="site-nav__num">{item.n}</span>{item.label}</a></li>
+        ))}
+      </ol>
+    </nav>
+
+    <div class="site-header__tools">
+      <a class="site-header__phone" href={SALES_PHONE.href} data-rec="UX-R002"><span class="site-header__cc">+38 (067) 364-11-71</span><span class="site-header__short">067 364-11-71</span></a>
+      <FutureLink note={NOTE} class="site-header__cabinet">Кабінет клієнта</FutureLink>
+      <FutureLink note={NOTE} class="site-header__lang">UA</FutureLink>
+      <a class="btn btn--primary site-header__cta" href="#contact">Обговорити задачу<Arrow /></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-btn>
+        <span class="menu-btn__bars" aria-hidden="true"></span>
+        <span class="visually-hidden">Меню</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" data-menu>
+    <div class="container">
+      <ol class="mobile-menu__list">
+        {NAV.map((item) => (
+          <li><a class="mobile-menu__link" href={item.href}><span class="site-nav__num">{item.n}</span>{item.label}</a></li>
+        ))}
+      </ol>
+      <ul class="mobile-menu__future">
+        <li><FutureLink note={NOTE}>Про групу</FutureLink></li>
+        <li><FutureLink note={NOTE}>Новини</FutureLink></li>
+        <li><FutureLink note={NOTE}>Кар'єра</FutureLink></li>
+        <li><FutureLink note={NOTE}>Кабінет клієнта</FutureLink></li>
+        <li><FutureLink note={NOTE}>Інші мови</FutureLink></li>
+      </ul>
+      <div class="mobile-menu__contacts">
+        <a class="btn btn--primary btn--block" href={SALES_PHONE.href}>{SALES_PHONE.label}</a>
+        <a class="btn btn--ghost btn--block" href={SALES_EMAIL.href}>{SALES_EMAIL.label}</a>
+      </div>
+    </div>
+  </div>
+</header>

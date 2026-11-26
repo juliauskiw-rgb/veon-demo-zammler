@@ -1,0 +1,8 @@
+---
+// Hexagon node from the Zammler logo mark: the unit of the route line.
+interface Props { class?: string; size?: number; }
+const { class: cls, size = 24 } = Astro.props;
+---
+<svg class:list={["hex", cls]} width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <path d="M12 1.6 21.2 6.8v10.4L12 22.4 2.8 17.2V6.8Z" />
+</svg>

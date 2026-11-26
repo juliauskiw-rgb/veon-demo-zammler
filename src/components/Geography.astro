@@ -1,0 +1,73 @@
+---
+import FutureLink from "./FutureLink.astro";
+import {
+  NOTE, SALES_PHONE, SALES_EMAIL, OFFICE_PHONE, WAREHOUSE_PHONE,
+  PL_PHONE, PL_EMAIL, CN_PHONE, CN_EMAIL, KZ_EMAIL,
+} from "../data/contacts";
+
+// company.geography, company.contacts, products_services[8], [9], W-F003. No map (UX-R008).
+type Channel = { href: string; label: string };
+const ch = (role: string, c: Channel) => ({ role, href: c.href, text: c.label });
+
+const countries = [
+  {
+    code: "UA", name: "Україна", since: "з 2006 року",
+    facts: ["Головний офіс і відділ продажів: Київ", "Локації мережі: Київська обл., Одеса, Львів, Дніпро, Хмельницький"],
+    main: ch("Відділ продажів", SALES_PHONE),
+    more: [ch("Головний офіс", OFFICE_PHONE), ch("Центральний склад", WAREHOUSE_PHONE), ch("Пошта продажів", SALES_EMAIL)],
+  },
+  {
+    code: "PL", name: "Польща", since: "Прушков",
+    facts: ["Логістичний парк «Міленіум», ul. 3 Maja 8, будинок S5", "Парк 72 авто EURO-6, сертифікат TAPA TSR"],
+    main: ch("Офіс у Польщі", PL_PHONE),
+    more: [ch("Пошта", PL_EMAIL)],
+  },
+  {
+    code: "KZ", name: "Казахстан", since: "з 2019 року",
+    facts: ["Офіс і хаб: Алмати, вул. Тобаякова, 60", "Хаби і пункти видачі в Шимкенті, Астані, Караганді, Актобе, Усть-Каменогорську"],
+    main: ch("Офіс у Казахстані", KZ_EMAIL),
+    more: [],
+  },
+  {
+    code: "CN", name: "Китай", since: "з 2012 року",
+    facts: ["Офіс у Нінбо: БЦ Інчжоу, Північна вежа, оф. 1401-7", "Закупівля, доставка з Китаю, експорт з України"],
+    main: ch("Офіс у Китаї", CN_PHONE),
+    more: [ch("Пошта", CN_EMAIL)],
+  },
+];
+---
+<section id="geography" class="section geo" data-rec="UX-R008" aria-labelledby="geo-title" data-rail="03">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <h2 id="geo-title" class="section-title">Чотири країни, у кожній свій офіс</h2>
+      <p class="section-lead">Дзвоніть напряму тим, хто веде ваш вантаж на місці.</p>
+    </div>
+    <ul class="tags">
+      {countries.map((c, i) => (
+        <li class="tag" data-reveal style={`--reveal-delay:${i * 60}ms`}>
+          <article class="tag__body" aria-labelledby={`geo-${c.code}`}>
+            <div class="tag__top">
+              <span class="tag__code" aria-hidden="true">{c.code}</span>
+              <h3 class="tag__name" id={`geo-${c.code}`}>{c.name}<span class="tag__since">{c.since}</span></h3>
+            </div>
+            <ul class="tag__facts">
+              {c.facts.map((f) => <li>{f}</li>)}
+            </ul>
+            <div class="tag__contact">
+              <span class="tag__contact-label">{c.main.role}</span>
+              <a class="tag__main" href={c.main.href}>{c.main.text}</a>
+              {c.more.length > 0 && (
+                <dl class="tag__more">
+                  {c.more.map((m) => (
+                    <div><dt>{m.role}</dt><dd><a href={m.href}>{m.text}</a></dd></div>
+                  ))}
+                </dl>
+              )}
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+    <p class="geo__more"><FutureLink note={NOTE}>Усі офіси і хаби Казахстану</FutureLink></p>
+  </div>
+</section>

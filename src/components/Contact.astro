@@ -1,0 +1,72 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Hex from "./Hex.astro";
+import { SALES_PHONE, SALES_EMAIL, OFFICE_PHONE, WAREHOUSE_PHONE, INFO_EMAIL } from "../data/contacts";
+---
+<section id="contact" class="contact" data-rec="SEO-R005" aria-labelledby="contact-title" data-rail="05">
+  <div class="container contact__grid">
+    <div class="contact__main">
+      <h2 id="contact-title" class="section-title contact__title">Обговорімо вашу задачу</h2>
+      <p class="contact__lead">Вартість розраховуємо під ваш маршрут і обсяг. Відділ продажів відповість на дзвінок або лист.</p>
+
+      <div class="contact__channels">
+        <a class="contact__phone" href={SALES_PHONE.href}>
+          <span class="contact__mark"><Hex size={20} /> Відділ продажів</span>
+          <span class="contact__phone-num">{SALES_PHONE.label}</span>
+        </a>
+        <a class="contact__mail" href={SALES_EMAIL.href}>{SALES_EMAIL.label}</a>
+      </div>
+
+      <dl class="contact__other">
+        <div><dt>Головний офіс, Київ</dt><dd><a href={OFFICE_PHONE.href}>{OFFICE_PHONE.label}</a></dd></div>
+        <div><dt>Центральний склад</dt><dd><a href={WAREHOUSE_PHONE.href}>{WAREHOUSE_PHONE.label}</a></dd></div>
+        <div><dt>Загальні питання</dt><dd><a href={INFO_EMAIL.href}>{INFO_EMAIL.label}</a></dd></div>
+      </dl>
+    </div>
+
+    <div class="contact__side">
+      <div class="contact__prep">
+        <h3 class="contact__h3">Що підготувати до розмови</h3>
+        <ol class="contact__prep-list">
+          <li>Маршрут або місто зберігання</li>
+          <li>Тип і обсяг вантажу</li>
+          <li>Терміни</li>
+          <li>Для фулфілменту: замовлень на місяць і кількість SKU</li>
+        </ol>
+      </div>
+
+      <div class="request" aria-labelledby="request-title">
+        <h3 class="contact__h3" id="request-title">Заявка</h3>
+        <div class="request__grid">
+          <div class="field">
+            <label for="rq-company">Компанія</label>
+            <input id="rq-company" name="company" type="text" autocomplete="organization" />
+          </div>
+          <div class="field">
+            <label for="rq-name">Ім'я</label>
+            <input id="rq-name" name="name" type="text" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="rq-contact">Телефон або e-mail</label>
+            <input id="rq-contact" name="contact" type="text" autocomplete="email" />
+          </div>
+          <div class="field">
+            <label for="rq-task">Задача</label>
+            <select id="rq-task" name="task">
+              <option>Склад</option>
+              <option>Фулфілмент</option>
+              <option>Перевезення</option>
+              <option>Митниця</option>
+              <option>Китай</option>
+              <option>Інше</option>
+            </select>
+          </div>
+        </div>
+        <div class="request__foot">
+          <FutureLink note="Онлайн-заявка з'явиться в повній версії сайту" class="btn btn--disabled">Надіслати заявку</FutureLink>
+          <p class="request__hint">Поки що зручніше подзвонити або написати на {SALES_EMAIL.label}.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

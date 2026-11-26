@@ -1,0 +1,55 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Services from "../components/Services.astro";
+import Infrastructure from "../components/Infrastructure.astro";
+import Geography from "../components/Geography.astro";
+import Proof from "../components/Proof.astro";
+import Contact from "../components/Contact.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+import "../styles/fonts.css";
+import "../styles/site.css";
+import { SOCIALS } from "../data/contacts";
+
+const title = "Zammler — 3PL-логістика: склад, перевезення, митниця";
+const description = "3PL-оператор з 2006 року: склад, авто-, авіа- і морські перевезення, митне оформлення AEO, фулфілмент. Україна, Польща, Казахстан, Китай.";
+
+const ld = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      name: "Zammler",
+      foundingDate: "2006",
+      sameAs: SOCIALS.map((s) => s.href),
+      contactPoint: [{ "@type": "ContactPoint", telephone: "+380673641171", email: "sales@zammler.com.ua", contactType: "sales", availableLanguage: ["uk", "en", "pl"] }],
+    },
+    { "@type": "LocalBusiness", name: "Zammler, Польща", telephone: "+48222994580", email: "info@zammler.com.pl", address: { "@type": "PostalAddress", streetAddress: "ul. 3 Maja 8, budynek S5", postalCode: "05-800", addressLocality: "Pruszków", addressCountry: "PL" } },
+    { "@type": "LocalBusiness", name: "Zammler, Казахстан", email: "admin.kz@zammler.kz", address: { "@type": "PostalAddress", streetAddress: "вул. Тобаякова, 60", postalCode: "050019", addressLocality: "Алмати", addressCountry: "KZ" } },
+    { "@type": "LocalBusiness", name: "Zammler, Китай", telephone: "+8618967866501", email: "china@zammler.com.cn", address: { "@type": "PostalAddress", addressLocality: "Ningbo", addressCountry: "CN" } },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <Fragment slot="head">
+    <link data-rec="SP-R002" rel="preload" href="/fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#00778B" />
+    <script type="application/ld+json" data-rec="SEO-R003" set:html={JSON.stringify(ld)} />
+  </Fragment>
+  <Header slot="header" />
+  <Hero />
+  <Services />
+  <Infrastructure />
+  <Geography />
+  <Proof />
+  <Contact />
+  <Fragment slot="footer">
+    <Footer />
+    <MobileBar />
+  </Fragment>
+</Base>
+
+<script src="../scripts/site.ts"></script>

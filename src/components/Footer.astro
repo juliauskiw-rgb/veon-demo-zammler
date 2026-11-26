@@ -1,0 +1,49 @@
+---
+import FutureLink from "./FutureLink.astro";
+import {
+  NOTE, SOCIALS, SALES_PHONE, SALES_EMAIL, OFFICE_PHONE, WAREHOUSE_PHONE, INFO_EMAIL,
+  PL_PHONE, PL_EMAIL, CN_PHONE, CN_EMAIL, KZ_EMAIL,
+} from "../data/contacts";
+
+const services = ["Складська логістика", "Фулфілмент", "Крос-докінг", "Автоперевезення", "Авіаперевезення", "Морські перевезення", "Мультимодальні перевезення", "Митне оформлення"];
+const company = ["Про групу", "Історія", "Сертифікати", "Новини", "Кар'єра", "Кабінет клієнта"];
+const year = new Date().getFullYear();
+---
+<footer class="site-footer" data-rec="UX-R009">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <a class="site-footer__logo" href="#top" aria-label="Zammler, на початок сторінки">
+          <img src="/img/zammler-logo-white.png" width="440" height="80" alt="Zammler 3PL operator" loading="lazy" />
+        </a>
+        <p class="site-footer__about">Міжнародна група 3PL з 2006 року: склад, перевезення і митне оформлення в Україні, Польщі, Казахстані та Китаї.</p>
+        <ul class="site-footer__social" aria-label="Соціальні мережі">
+          {SOCIALS.map((s) => <li><a href={s.href} rel="noopener" target="_blank">{s.name}<span class="visually-hidden"> (відкриється в новій вкладці)</span></a></li>)}
+        </ul>
+      </div>
+      <nav class="site-footer__col" aria-labelledby="ft-services">
+        <h2 class="site-footer__h" id="ft-services">Послуги</h2>
+        <ul>{services.map((s) => <li><FutureLink note={NOTE}>{s}</FutureLink></li>)}</ul>
+      </nav>
+      <nav class="site-footer__col" aria-labelledby="ft-company">
+        <h2 class="site-footer__h" id="ft-company">Компанія</h2>
+        <ul>{company.map((s) => <li><FutureLink note={NOTE}>{s}</FutureLink></li>)}</ul>
+      </nav>
+      <div class="site-footer__col site-footer__contacts">
+        <h2 class="site-footer__h">Контакти</h2>
+        <dl>
+          <div><dt>Відділ продажів</dt><dd><a href={SALES_PHONE.href}>{SALES_PHONE.label}</a><a href={SALES_EMAIL.href}>{SALES_EMAIL.label}</a></dd></div>
+          <div><dt>Головний офіс, Київ</dt><dd><a href={OFFICE_PHONE.href}>{OFFICE_PHONE.label}</a><a href={INFO_EMAIL.href}>{INFO_EMAIL.label}</a></dd></div>
+          <div><dt>Центральний склад</dt><dd><a href={WAREHOUSE_PHONE.href}>{WAREHOUSE_PHONE.label}</a></dd></div>
+          <div><dt>Польща</dt><dd><a href={PL_PHONE.href}>{PL_PHONE.label}</a><a href={PL_EMAIL.href}>{PL_EMAIL.label}</a></dd></div>
+          <div><dt>Китай</dt><dd><a href={CN_PHONE.href}>{CN_PHONE.label}</a><a href={CN_EMAIL.href}>{CN_EMAIL.label}</a></dd></div>
+          <div><dt>Казахстан</dt><dd><a href={KZ_EMAIL.href}>{KZ_EMAIL.label}</a></dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="site-footer__legal">
+      <p>Україна, Польща, Казахстан, Китай</p>
+      <p>© 2006–{year} Zammler</p>
+    </div>
+  </div>
+</footer>

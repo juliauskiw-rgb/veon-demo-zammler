@@ -1,0 +1,55 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { NOTE, salesMail } from "../data/contacts";
+
+// W-F003, W-F004, W-F005, W-F007. Registry as text, no low-quality scans or logos (UX-R006).
+const rows = [
+  { std: "ISO 9001:2015", what: "Система управління якістю", who: "Україна, Польща" },
+  { std: "ISO 14001:2015", what: "Екологічний менеджмент", who: "Україна, Польща" },
+  { std: "ISO 45001:2018", what: "Охорона здоров'я і безпека праці", who: "Україна" },
+  { std: "TAPA TSR", what: "Безпека вантажних автоперевезень", who: "Польща" },
+  { std: "AEO-B, AEO-C", what: "Уповноважений економічний оператор", who: "Україна, Державна митна служба" },
+];
+---
+<section id="proof" class="section proof" data-rec="UX-R006" aria-labelledby="proof-title" data-rail="04">
+  <div class="container proof__grid">
+    <div class="proof__head">
+      <h2 id="proof-title" class="section-title">Сертифікати і статуси</h2>
+      <p class="section-lead">Документи, якими група підтверджує стандарт сервісу на складі, у дорозі і на митниці.</p>
+      <p class="proof__more"><FutureLink note={NOTE}>Усі сертифікати</FutureLink></p>
+    </div>
+    <div class="proof__body">
+      <table class="registry">
+        <caption class="visually-hidden">Сертифікати і статуси Zammler</caption>
+        <thead>
+          <tr><th scope="col">Стандарт або статус</th><th scope="col">Що підтверджує</th><th scope="col">Де діє</th></tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr>
+              <th scope="row" data-label="Стандарт">{r.std}</th>
+              <td data-label="Що підтверджує">{r.what}</td>
+              <td data-label="Де діє">{r.who}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <dl class="memberships">
+        <div>
+          <dt>Членство</dt>
+          <dd>
+            <ul class="memberships__list">
+              <li>Європейська Бізнес Асоціація</li>
+              <li>Польсько-Українська господарча палата</li>
+              <li>Китайська торгова палата</li>
+            </ul>
+          </dd>
+        </div>
+        <div>
+          <dt>Рекомендаційні листи клієнтів</dt>
+          <dd><a class="text-link" href={salesMail("Запит: рекомендаційні листи")}>Надішлемо на запит</a></dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
