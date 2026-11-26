@@ -13,6 +13,7 @@ const rows = [
   { place: "Казахстан: Алмати та ще 5 міст", kind: "Хаби і пункти видачі", spec: "Шимкент, Астана, Караганда, Актобе, Усть-Каменогорськ" },
   { place: "Китай: Нінбо", kind: "Представництво", spec: "Закупівля, доставка, експорт з України" },
 ];
+const B = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
 ---
 <section id="infrastructure" class="section infra" data-rec="UX-R004" aria-labelledby="infra-title" data-rail="02">
   <div class="container">
@@ -35,8 +36,8 @@ const rows = [
         </dl>
       </div>
       <figure class="infra__photo">
-        <img src="/img/warehouse-racks-600.webp"
-          srcset="/img/warehouse-racks-600.webp 600w, /img/warehouse-racks-960.webp 960w"
+        <img src={`${B}img/warehouse-racks-600.webp`}
+          srcset={`${B}img/warehouse-racks-600.webp 600w, ${B}img/warehouse-racks-960.webp 960w`}
           sizes="(min-width: 1200px) 480px, (min-width: 768px) 40vw, 100vw"
           width="960" height="720" loading="lazy" decoding="async"
           alt="Стелажі з палетами на складі Zammler" />

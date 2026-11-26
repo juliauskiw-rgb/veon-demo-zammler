@@ -10,6 +10,7 @@ const route = [
   { label: "Склад", target: "svc-warehouse", hint: "Клас A, B+, B" },
   { label: "Доставка", target: "svc-fulfilment", hint: "Фулфілмент" },
 ];
+const B = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
 ---
 <section id="hero" class="hero" data-rec="UX-R001" aria-labelledby="hero-title">
   <div class="container hero__grid">
@@ -44,10 +45,10 @@ const route = [
       <figure class="hero__photo" data-rec="SEO-R004">
         <picture data-rec="SP-R001">
           <source media="(min-width: 1024px)" type="image/webp"
-            srcset="/img/hero-truck-400.webp 400w, /img/hero-truck-540.webp 540w"
+            srcset={`${B}img/hero-truck-400.webp 400w, ${B}img/hero-truck-540.webp 540w`}
             sizes="(min-width: 1200px) 340px, 30vw" width="540" height="720" />
-          <img data-rec="SP-R005" src="/img/hero-truck-wide-780.webp"
-            srcset="/img/hero-truck-wide-780.webp 780w, /img/hero-truck-wide-1280.webp 1280w"
+          <img data-rec="SP-R005" src={`${B}img/hero-truck-wide-780.webp`}
+            srcset={`${B}img/hero-truck-wide-780.webp 780w, ${B}img/hero-truck-wide-1280.webp 1280w`}
             sizes="(min-width: 768px) 60vw, 100vw" width="1280" height="560"
             alt="Вантажівка Zammler біля доків складського комплексу" fetchpriority="high" decoding="async" />
         </picture>

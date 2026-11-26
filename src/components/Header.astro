@@ -2,11 +2,12 @@
 import FutureLink from "./FutureLink.astro";
 import Arrow from "./Arrow.astro";
 import { NAV, NOTE, SALES_PHONE, SALES_EMAIL } from "../data/contacts";
+const B = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
 ---
 <header class="site-header" data-header data-rec="UX-R011">
   <div class="container site-header__bar">
     <a class="site-header__logo" href="#top" aria-label="Zammler, на початок сторінки">
-      <img src="/img/zammler-logo.png" width="440" height="80" alt="Zammler 3PL operator" />
+      <img src={`${B}img/zammler-logo.png`} width="440" height="80" alt="Zammler 3PL operator" />
     </a>
 
     <nav class="site-nav" aria-label="Розділи головної">

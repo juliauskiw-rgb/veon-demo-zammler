@@ -8,13 +8,14 @@ import {
 const services = ["Складська логістика", "Фулфілмент", "Крос-докінг", "Автоперевезення", "Авіаперевезення", "Морські перевезення", "Мультимодальні перевезення", "Митне оформлення"];
 const company = ["Про групу", "Історія", "Сертифікати", "Новини", "Кар'єра", "Кабінет клієнта"];
 const year = new Date().getFullYear();
+const B = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
 ---
 <footer class="site-footer" data-rec="UX-R009">
   <div class="container">
     <div class="site-footer__grid">
       <div class="site-footer__brand">
         <a class="site-footer__logo" href="#top" aria-label="Zammler, на початок сторінки">
-          <img src="/img/zammler-logo-white.png" width="440" height="80" alt="Zammler 3PL operator" loading="lazy" />
+          <img src={`${B}img/zammler-logo-white.png`} width="440" height="80" alt="Zammler 3PL operator" loading="lazy" />
         </a>
         <p class="site-footer__about">Міжнародна група 3PL з 2006 року: склад, перевезення і митне оформлення в Україні, Польщі, Казахстані та Китаї.</p>
         <ul class="site-footer__social" aria-label="Соціальні мережі">
